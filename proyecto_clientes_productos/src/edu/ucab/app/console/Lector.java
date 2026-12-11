@@ -32,7 +32,9 @@ public class Lector {
             return FIN_ENTRADA;
         }
         try {
-            return Integer.parseInt(entrada.nextLine().trim());
+            int opcion = Integer.parseInt(entrada.nextLine().trim());
+            // Las opciones visibles son positivas. -1 se reserva exclusivamente para EOF.
+            return opcion > 0 ? opcion : OPCION_INVALIDA;
         } catch (NumberFormatException e) {
             return OPCION_INVALIDA;
         }
