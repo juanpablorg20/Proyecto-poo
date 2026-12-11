@@ -1,12 +1,14 @@
 package edu.ucab.app.console;
 
 import edu.ucab.app.model.Cliente;
+import edu.ucab.app.model.Pedido;
 import edu.ucab.app.model.Producto;
 import edu.ucab.app.repository.InMemoryRepository;
 import edu.ucab.app.repository.IRepository;
 import edu.ucab.app.service.ClienteService;
 import edu.ucab.app.service.ProductoService;
 import edu.ucab.app.service.ConsultaService;
+import edu.ucab.app.service.PedidoService;
 import edu.ucab.app.service.PuertoPedidos;
 import java.io.PrintStream;
 import java.util.Arrays;
@@ -20,9 +22,9 @@ public class Main {
         ClienteService clienteService = new ClienteService(repoClientes);
         ProductoService productoService = new ProductoService(repoProductos);
 
-        // Pendiente: construir el adaptador real con los servicios/repositorios del equipo.
-        // No se simulan pedidos ni se informa éxito de operaciones inexistentes.
-        PuertoPedidos pedidos = null;
+        // Servicio real de pedidos: comparte clientes y productos y usa un único repositorio.
+        IRepository<Pedido> repoPedidos = new InMemoryRepository<>();
+        PuertoPedidos pedidos = new PedidoService(repoPedidos, clienteService, productoService);
         boolean colores = !Arrays.asList(args).contains("--sin-color")
                 && (System.console() != null || Arrays.asList(args).contains("--color"));
         try (Scanner scanner = new Scanner(System.in)) {
