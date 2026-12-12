@@ -35,4 +35,4 @@ Los métodos de consulta son `buscarPorId`, `listarTodos`, `buscarPorCliente` y 
 
 ## Límite actual
 
-Sin el adaptador real, las opciones de pedidos y consultas informan que están pendientes. El doble de `PruebasJuan` únicamente verifica los contratos, los filtros y la delegación de los menús; no verifica las reglas internas de los pedidos.
+`PedidoService` implementa `PuertoPedidos` directamente y `Main` ya lo construye con los mismos servicios de clientes y productos y un único repositorio de pedidos. Las reglas del dominio se prueban en `PruebasPedidos`; el doble de `PruebasJuan` se conserva para probar la consola de forma aislada.
