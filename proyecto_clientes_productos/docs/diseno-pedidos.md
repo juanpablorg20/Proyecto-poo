@@ -1,6 +1,6 @@
 # Diseño del módulo de pedidos y modalidades de entrega
 
-Este documento describe lo implementado en `model/` (pedido y modalidades) y `service/` (`PedidoService`). El diagrama refleja el código actual; si cambia una firma, hay que actualizarlo.
+Este documento describe lo implementado en `model/` (pedido y modalidades) y `service/` (`PedidoService`). Los diagramas reflejan el código actual. Se muestran como imagen (`img/`) para que se vean en cualquier visor; debajo de cada uno está su código Mermaid por si hay que actualizarlo.
 
 ## Reglas implementadas
 
@@ -29,6 +29,11 @@ El costo se calcula en el momento: si se agregan o quitan productos, el costo ex
 
 Transiciones de estado:
 
+![Diagrama de estados del pedido](img/diagrama-estados.png)
+
+<details>
+<summary>Código Mermaid del diagrama de estados</summary>
+
 ```mermaid
 stateDiagram-v2
     [*] --> CREADO
@@ -39,7 +44,14 @@ stateDiagram-v2
     CANCELADO --> [*]
 ```
 
+</details>
+
 ## Diagrama de clases
+
+![Diagrama de clases](img/diagrama-clases.png)
+
+<details>
+<summary>Código Mermaid del diagrama de clases</summary>
 
 ```mermaid
 classDiagram
@@ -179,6 +191,8 @@ classDiagram
     PedidoService --> ProductoService
     PedidoService --> CatalogoModalidades
 ```
+
+</details>
 
 `ClienteService` y `ProductoService` también heredan de `ServicioBase`; se omiten esas flechas para no recargar el diagrama.
 
